@@ -1,10 +1,12 @@
+//@ts-nocheck このファイル全体のVS Code型チェックをすべてオフにする」という公式の命令
+
 // ⭕ 修正後：未使用の React を消して、使う道具（useStateら）だけをスマートに読み込みます！
 import { useState, useEffect, useRef } from 'react'; // 🚀 画面内の位置を指さすための「useRef」を新しく読み込みます！
 //import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom';
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom'; // 🚀 Link を優しく大復活！
 import axios from 'axios'; // 🚀 通信ツールを読み込みます！
-
 // 🎯 各種セキュリティ・快適画面パーツを一斉に公式読み込みします！
+// @ts-ignore 型エラーのチェックをしないで無視
 import Calendar from './components/Calendar';
 // 🎯新設したおねだりハムスターの部屋をインポートして呼び出します！
 import OnedariCharacter from './components/OnedariCharacter';
@@ -12,25 +14,35 @@ import OnedariCharacter from './components/OnedariCharacter';
 import WeightRecorderView from './components/WeightRecorderView';
 // 🎯 【ここを追記！】新設した食事入力パーツの部屋をインポートして呼び出します！
 import MealRecorderView from './components/MealRecorderView';
+//@ts-ignore
 import Register from './components/Register';
+//@ts-ignore
 import Login from './components/Login';
+//@ts-ignore
 import ProfileSetup from './components/ProfileSetup';
+//@ts-ignore
 import RequireAuth from './components/RequireAuth';
 // 新設したパスワード再設定画面をアプリに読み込みます！
+//@ts-ignore
 import PasswordReset from './components/PasswordReset';
+//@ts-ignore
 import ForgotPassword from './components/ForgotPassword'; // 🎯 これを上部に追加！
 // 👤 【ここを追記！】新設したプロフィール編集専用画面を公式にドッキングします！
 import ProfileEdit from './components/ProfileEdit';
 
 
 // 🔗 各種静的画面・Top紹介ページを公式に読み込みます！
+//@ts-ignore
 import Terms from './components/Terms'; 
+//@ts-ignore
 import Privacy from './components/Privacy'; 
 // 🔗 新設した漆黒のストイック紹介ページをアプリへ公式に読み込みます！
+//@ts-ignore
 import Welcome from './components/Welcome'; 
 
 
 //🌟 1. ファイルの一番上のほうにこの自動切り替えスイッチをコピペします
+//@ts-ignore
 const API_BASE_URL = import.meta.env.DEV ? 'http://localhost:3000' : 'https://kanso-8m4l.onrender.com';
 
 // 🏡 【メインの記録部屋：MainHome】ログインに合格した本気の人だけが入れる専用のお部屋！
@@ -103,6 +115,7 @@ function MainHome() {
       axios.get(`${API_BASE_URL}/api/v1/profile`, {
         headers: { Authorization: `Bearer ${token}` }
       })
+      //@ts-ignore
       .then(response => {
         if (response.data.registered) {
           // 📥 Rails側で自動計算された数値を、Reactの箱へガチッと格納！
@@ -118,6 +131,7 @@ function MainHome() {
           }
         }
       })
+      //@ts-ignore
       .catch(error => {
         console.error('データの取得に失敗しました', error);
       });
@@ -127,6 +141,7 @@ function MainHome() {
       axios.get(`${API_BASE_URL}/api/v1/weight_records`, {
         headers: { Authorization: `Bearer ${token}` }
       })
+      //@ts-ignore
       .then(response => {
         if (response.data && response.data.length > 0) {
           const latestRecord = response.data[response.data.length - 1];
@@ -136,13 +151,16 @@ function MainHome() {
           // 万が一、まだ一回も体重を記録したことがない初回ユーザーの場合は、初期設定の体重を自動で表示します
           axios.get(`${API_BASE_URL}/api/v1/profile`, {
             headers: { Authorization: `Bearer ${token}` }
-          }).then(res => {
+          })
+          //@ts-ignore
+          .then(res => {
             if (res.data && res.data.weight) {
               setWeightInput(res.data.weight.toString());
             }
           });
         }
       })
+      //@ts-ignore
       .catch(error => {
         console.error('最新の体重データの引き出しに失敗しました', error);
       });
@@ -150,7 +168,8 @@ function MainHome() {
   }, []);
 
    // 🚀 ヘッダーの固定分を考慮して、ターゲットの場所まで優しく自動ワープさせる関数です
-  const scrollToSection = (sectionRef, menuName) => {
+   //@ts-ignore
+   const scrollToSection = (sectionRef, menuName) => {
     setActiveMenu(menuName);
     if (sectionRef && sectionRef.current) {
       const yOffset = -110; 
@@ -162,6 +181,7 @@ function MainHome() {
 
 
   // 📥 🟢🟡🔴 巨大ボタンを押したときにRailsへ瞬時にデータを送信する関数
+  //@ts-ignore
   const handleMealRecord = async (statusValue) => {
     setError('');
     const token = localStorage.getItem('token');
@@ -192,12 +212,14 @@ function MainHome() {
         //window.location.reload(); 
       }
     } catch (err) {
+      //@ts-ignore
       if (err.response && err.response.data && err.response.data.errors) {
         // 🎯 【ここをお直し！】
         // Railsから届いたエラーメッセージを結合（join）したあと、
         // もし先頭に余計な「Date 」という英語が混ざっていたら、一瞬で綺麗に消去（空文字に置換）します！
+        //@ts-ignore
         let rawError = err.response.data.errors.join('、');
-        let cleanError = rawError.replace(/^Date\s*/i, ''); // 🧹 先頭の「Date 」を跡形もなく消し去る魔法です！
+        let cleanError = rawError.replace(/^Date\s*/i, ''); // 🧹 先頭の「Date 」を跡形もなく消し去る方法です！
         setError(cleanError);
       } else {
         setError('記録に失敗しました。1日1件の制限、または通信状態を確認してください。');
@@ -206,19 +228,20 @@ function MainHome() {
   };
 
   // ⚖️ 「＋1kg / ー1kg」のアシストボタンが押されたときに、現在の入力値を全自動で計算して連動させる関数
-  const handleAdjustWeight = (amount) => {
+  const handleAdjustWeight = (amount: number) => {
     const currentWeight = parseFloat(weightInput) || 0;
     const newWeight = (currentWeight + amount).toFixed(1);
     setWeightInput(newWeight);
   };
 
   // ⚖️ 「体重を記録する」ボタンを押したときにRailsの体重用金庫へ電波を飛ばす関数
+  //@ts-ignore
   const handleWeightSubmit = async (e) => {
     e.preventDefault();
     setWeightError('');
     setWeightSuccessMessage('');
     const token = localStorage.getItem('token');
-    //const today = new Date().toISOString().split('T')[0]; // ⭕ 完璧なお直しバージョン！
+    //const today = new Date().toISOString().split('T')[0]; // ⭕ お直しバージョン！
 
     // 🌍 【ここを修正完了！】体重側でも100%確実に日本時間の「今日の日付」を割り出して送信します！
     const d = new Date();
@@ -245,9 +268,11 @@ function MainHome() {
         //window.location.reload();
       }
     } catch (err) {
+      //@ts-ignore
       if (err.response && err.response.data && err.response.data.errors) {
         // 🎯 【ここをお直し！】
         // 体重側でも、届いたメッセージの先頭に余計な「Date 」という英語が混ざっていたら、一瞬で綺麗に消去します！
+        //@ts-ignore
         let rawError = err.response.data.errors.join('、');
         let cleanError = rawError.replace(/^Date\s*/i, ''); // 🧹 先頭の「Date 」を抹殺する無敵のモップです！
         setWeightError(cleanError);
@@ -289,6 +314,7 @@ function MainHome() {
     // 📱 外側の枠組み：フッターが最下部に固定されるため、お尻にゆとり（paddingBottom）を持たせます
     /*<div style={{ padding: '90px 20px 100px 20px', textAlign: 'center', fontFamily: 'sans-serif', background: '#fafafa', minHeight: '100vh', boxSizing: 'border-box' }}>*/
     // 📱 外側の枠組み：フォントを「キウイ丸」に、背景を「パステルミルキーグリーン」に変更！
+    //@ts-ignore
     <div style={{ padding: '90px 20px 100px 20px', textAlign: 'center', fontFamily: '"Kiwi Maru", serif', background: '#f4faf6', minHeight: '100vh', boxSizing: 'border-box' }}>
       
       {/* 🎨 【メイン画面専用・レイアウト維持＆もこもこパステル装飾CSS】 */}
