@@ -233,12 +233,13 @@ function MainHome() {
   };
 
   // ⚖️ 「体重を記録する」ボタンを押したときにRailsの体重用金庫へ電波を飛ばす関数
+  //@ts-ignore
   const handleWeightSubmit = async (e) => {
     e.preventDefault();
     setWeightError('');
     setWeightSuccessMessage('');
     const token = localStorage.getItem('token');
-    //const today = new Date().toISOString().split('T')[0]; // ⭕ 完璧なお直しバージョン！
+    //const today = new Date().toISOString().split('T')[0]; // ⭕ お直しバージョン！
 
     // 🌍 【ここを修正完了！】体重側でも100%確実に日本時間の「今日の日付」を割り出して送信します！
     const d = new Date();
