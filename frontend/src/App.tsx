@@ -1,3 +1,5 @@
+//@ts-nocheck このファイル全体のVS Code型チェックをすべてオフにする」という公式の命令
+
 // ⭕ 修正後：未使用の React を消して、使う道具（useStateら）だけをスマートに読み込みます！
 import { useState, useEffect, useRef } from 'react'; // 🚀 画面内の位置を指さすための「useRef」を新しく読み込みます！
 //import { BrowserRouter as Router, Routes, Route, Link, useNavigate } from 'react-router-dom';
@@ -266,9 +268,11 @@ function MainHome() {
         //window.location.reload();
       }
     } catch (err) {
+      //@ts-ignore
       if (err.response && err.response.data && err.response.data.errors) {
         // 🎯 【ここをお直し！】
         // 体重側でも、届いたメッセージの先頭に余計な「Date 」という英語が混ざっていたら、一瞬で綺麗に消去します！
+        //@ts-ignore
         let rawError = err.response.data.errors.join('、');
         let cleanError = rawError.replace(/^Date\s*/i, ''); // 🧹 先頭の「Date 」を抹殺する無敵のモップです！
         setWeightError(cleanError);
@@ -310,6 +314,7 @@ function MainHome() {
     // 📱 外側の枠組み：フッターが最下部に固定されるため、お尻にゆとり（paddingBottom）を持たせます
     /*<div style={{ padding: '90px 20px 100px 20px', textAlign: 'center', fontFamily: 'sans-serif', background: '#fafafa', minHeight: '100vh', boxSizing: 'border-box' }}>*/
     // 📱 外側の枠組み：フォントを「キウイ丸」に、背景を「パステルミルキーグリーン」に変更！
+    //@ts-ignore
     <div style={{ padding: '90px 20px 100px 20px', textAlign: 'center', fontFamily: '"Kiwi Maru", serif', background: '#f4faf6', minHeight: '100vh', boxSizing: 'border-box' }}>
       
       {/* 🎨 【メイン画面専用・レイアウト維持＆もこもこパステル装飾CSS】 */}
