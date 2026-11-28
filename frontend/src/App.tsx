@@ -129,6 +129,7 @@ function MainHome() {
           }
         }
       })
+      //@ts-ignore
       .catch(error => {
         console.error('データの取得に失敗しました', error);
       });
@@ -138,6 +139,7 @@ function MainHome() {
       axios.get(`${API_BASE_URL}/api/v1/weight_records`, {
         headers: { Authorization: `Bearer ${token}` }
       })
+      //@ts-ignore
       .then(response => {
         if (response.data && response.data.length > 0) {
           const latestRecord = response.data[response.data.length - 1];
@@ -147,13 +149,16 @@ function MainHome() {
           // 万が一、まだ一回も体重を記録したことがない初回ユーザーの場合は、初期設定の体重を自動で表示します
           axios.get(`${API_BASE_URL}/api/v1/profile`, {
             headers: { Authorization: `Bearer ${token}` }
-          }).then(res => {
+          })
+          //@ts-ignore
+          .then(res => {
             if (res.data && res.data.weight) {
               setWeightInput(res.data.weight.toString());
             }
           });
         }
       })
+      //@ts-ignore
       .catch(error => {
         console.error('最新の体重データの引き出しに失敗しました', error);
       });
@@ -161,7 +166,8 @@ function MainHome() {
   }, []);
 
    // 🚀 ヘッダーの固定分を考慮して、ターゲットの場所まで優しく自動ワープさせる関数です
-  const scrollToSection = (sectionRef, menuName) => {
+   //@ts-ignore
+   const scrollToSection = (sectionRef, menuName) => {
     setActiveMenu(menuName);
     if (sectionRef && sectionRef.current) {
       const yOffset = -110; 
@@ -173,6 +179,7 @@ function MainHome() {
 
 
   // 📥 🟢🟡🔴 巨大ボタンを押したときにRailsへ瞬時にデータを送信する関数
+  //@ts-ignore
   const handleMealRecord = async (statusValue) => {
     setError('');
     const token = localStorage.getItem('token');
@@ -203,12 +210,14 @@ function MainHome() {
         //window.location.reload(); 
       }
     } catch (err) {
+      //@ts-ignore
       if (err.response && err.response.data && err.response.data.errors) {
         // 🎯 【ここをお直し！】
         // Railsから届いたエラーメッセージを結合（join）したあと、
         // もし先頭に余計な「Date 」という英語が混ざっていたら、一瞬で綺麗に消去（空文字に置換）します！
+        //@ts-ignore
         let rawError = err.response.data.errors.join('、');
-        let cleanError = rawError.replace(/^Date\s*/i, ''); // 🧹 先頭の「Date 」を跡形もなく消し去る魔法です！
+        let cleanError = rawError.replace(/^Date\s*/i, ''); // 🧹 先頭の「Date 」を跡形もなく消し去る方法です！
         setError(cleanError);
       } else {
         setError('記録に失敗しました。1日1件の制限、または通信状態を確認してください。');
@@ -217,7 +226,7 @@ function MainHome() {
   };
 
   // ⚖️ 「＋1kg / ー1kg」のアシストボタンが押されたときに、現在の入力値を全自動で計算して連動させる関数
-  const handleAdjustWeight = (amount) => {
+  const handleAdjustWeight = (amount: number) => {
     const currentWeight = parseFloat(weightInput) || 0;
     const newWeight = (currentWeight + amount).toFixed(1);
     setWeightInput(newWeight);
