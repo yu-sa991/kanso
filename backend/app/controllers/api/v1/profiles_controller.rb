@@ -38,7 +38,8 @@ module Api
           render json: (
             { registered: true, target_calories: profile.calc_target_calories,
               standard_weight: profile.calc_standard_weight, weight: profile.weight,
-              height: profile.height, age: profile.age, user_name: @current_user.name }
+              height: profile.height, age: profile.age, gender: profile.gender,#性別を追加
+              activity_level:profile.activity_level,  user_name: @current_user.name }#活動レベルを追加
           )
         else
           #  まだ未登録（初回ユーザー）の場合は、「登録してないよ！」とReactへ教えて強制誘導のトリガーにします！
